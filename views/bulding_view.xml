@@ -1,0 +1,74 @@
+<odoo>
+    <record id="bulding_view_tree" model="ir.ui.view">
+         <field name="name">bulding tree</field>
+         <field name="model">bulding</field>
+         <field name="arch" type="xml">
+             <tree>
+                 <field name="no"/>
+                 <field name="code"/>
+                 <field name="description"/>
+                 <field name="active"/>
+             </tree>
+         </field>
+    </record>
+
+
+
+       <record id="bulding_view_form" model="ir.ui.view">
+         <field name="name">bulding form</field>
+         <field name="model">bulding</field>
+         <field name="arch" type="xml">
+
+             <form>
+               <sheet>
+                    <group >
+                        <group string="General Info.">
+                            <field name="no"/>
+                            <field name="code"/>
+                            <field name="active"/>
+
+                        </group>
+
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+
+               </sheet>
+               <div class="oe_chatter">
+                   <field name="message_follower_ids"/>
+                   <field name="activity_ids"/>
+                   <field name="message_ids"/>
+               </div>
+             </form>
+         </field>
+    </record>
+
+    <record id="bulding_action" model="ir.actions.act_window">
+        <field name="name">Bulding</field>
+        <field name="res_model">bulding</field>
+    </record>
+
+        <menuitem
+            id="bulding_menu_item"
+            name="Bulding"
+            parent="properties_menu"
+            action="bulding_action"
+    />
+<!-- code search-->
+    <record id="bulding_view_search" model="ir.ui.view">
+        <field name="name">bulding search</field>
+       <field name="model">bulding</field>
+      <field name="arch" type="xml">
+            <search>
+               <field name="no"/>
+                <field name="code"/>
+<!--                 <filter name="is_garden" string="With Garden" domain="[('garden','=','True')]"/>-->
+<!--                 <filter name="is_not_garage" string="Without Garage" domain="[('garage','=','False')]"/>-->
+<!--                 <filter name="group_garden" string="Garden" context="{'group_by':'garden'}"/>-->
+            </search>
+
+         </field>
+  </record>
+
+</odoo>

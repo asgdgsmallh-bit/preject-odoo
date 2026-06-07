@@ -1,0 +1,10 @@
+@font-face{
+font-family: "BerkshireSwash";
+src: url(/app_two/static/src/fonts/BerkshireSwash-Regular.ttf)
+}
+
+
+@font-face{
+font-family: "BangersRegular";
+src: url(/app_two/static/src/fonts/Bangers-Regular.ttf)
+}
