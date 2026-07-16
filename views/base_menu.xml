@@ -17,14 +17,6 @@
     />
 
     <!--يعني الmenu دي ما تظهر الا لي الgroup دا اي مستخدم مياخد الgroup دا اقدر اشوف الmenu دي -->
-    <menuitem
-            id="sale_order_menu"
-            name="Orders"
-            parent="real_estat_root_menu"
-            action="sale.action_orders"
-
-    />
-
 
 
 
