@@ -1,8 +1,8 @@
 <odoo>
     <data>
-        <record id="property_sequence" model="ir.sequence">
-            <field name="name">Property Seq.</field>
-            <field name="code">property_seq</field>
+        <record id="property_three_sequence" model="ir.sequence">
+            <field name="name">pro Seq.</field>
+            <field name="code">property_three_seq</field>
             <field name="prefix">PRT</field>
             <field name="padding">5</field>
         </record>

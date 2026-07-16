@@ -9,8 +9,8 @@ class Property(models.Model):
     _description = 'Property'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    ref = fields.Char(default='new', readonly=True)
-    name = fields.Char(string="Name", required=True, translate=True)
+    ref = fields.Char( default='New', readonly=True)
+    name = fields.Char(string="Name", required=True, default='New')
 
     description = fields.Text()
     create_time = fields.Datetime(default=fields.Datetime.now())
@@ -104,14 +104,13 @@ class Property(models.Model):
         print(self.env['property'].search(['|', ('name', '=', 'property5'), ('postcode', '=', '2134')]))
 
     ##############################################
-        ######################sequence############################ لمن انشئ ريكورد جديد واجي احفظ sequence يعني هو بنشئ الcreate عشان انا بضيف التسلسل بعد احفظ عشان كدا استخدمنا داله ال
+    ######################sequence############################ لمن انشئ ريكورد جديد واجي احفظ sequence يعني هو بنشئ الcreate عشان انا بضيف التسلسل بعد احفظ عشان كدا استخدمنا داله ال
     @api.model
-
     def create(self, vals):
         res = super(Property, self).create(vals)
-        if res.ref == 'new':
-            res.ref = self.env['ir.sequence'].next_by_code('property_seq')  # دي بتجيب لي الsequence العلهو الدور
-        return res
+        if res.ref == 'New':
+            res.ref = self.env['ir.sequence'].next_by_code('property_three_seq')  # دي بتجيب لي الsequence العلهو الدور
+            return res
 
     ###############wizard ##############################
 
@@ -212,18 +211,19 @@ class Property(models.Model):
 
 
 ######################################################################
-###################generating Excel Reports###########################
+###################generating Excel Reports###########################تقرر
     def property_xlsx_report(self):
-         return{
-             'type': 'ir.actions.act_url',
-             'url': '/property/excel/report',
-             'target': 'new'
-         }
+        return {
+                'type': 'ir.actions.act_url',
+                'url': f'/property/excel/report/{self.env.context.get("active_ids")}',
+                'target': 'new'
+            }
 
 
 ######################################################################
 class PropertyLine(models.Model):
     _name = 'property.line'
+    _description = 'Property Line'
     property_id = fields.Many2one('property')
     area = fields.Float()
     description = fields.Char()

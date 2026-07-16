@@ -3,11 +3,9 @@
         <field name="name">property tree</field>
         <field name="model">property</field>
         <field name="arch" type="xml">
-            <tree class="header_custom"
-                  decoration-danger="(is_late)"><!--  is_late=TRUE دي بتلون لي بي اللون الاحمر اذا كان الحقل حق الdecoration-danger-->
+            <tree class="header_custom" decoration-danger="(is_late)"><!--  is_late=TRUE دي بتلون لي بي اللون الاحمر اذا كان الحقل حق الdecoration-danger-->
                 <header>
-                    <button name="property_xlsx_report" type="object" string="Print Excel Report"
-                            class="btn-primary"/> <!--لطباعه الproperty المختارة في ملف اكسل-->
+                    <button name="property_xlsx_report" type="object" string="Print Excel Report" class="btn-primary"/> <!--لطباعه الproperty المختارة في ملف اكسل-->
                 </header>
                 <field name="name"/>
                 <field name="postcode"/>
@@ -37,8 +35,7 @@
             <form>
 
                     <div name="button_box" class="oe_button_box">
-                        <button name="action_open_related_owner" type="object" icon="fa-user" string="Owner"
-                                invisible="not owner_id"/>
+                        <button name="action_open_related_owner" type="object" icon="fa-user" string="Owner" invisible="not owner_id"/>
                     </div>
 
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
@@ -56,7 +53,7 @@
                         <field name="state" widget="statusbar"/>
                     </header>
                 <sheet>
-                     <div class="oe_title">
+                      <div class="oe_title">
                         <label for="ref"/>
                         <h1>
                             <field name="ref" placeholder="e.g. Fixing Server Issue"/>
@@ -170,6 +167,22 @@
             parent="properties_menu"
             action="property_action"
     />
+   <!--start list view client (create Properties Owl list)-->
+
+    <record id ="list_view_action" model="ir.actions.client">
+        <field name="name">Property List</field>
+        <field name="tag">app_two.action_list_view</field>
+    </record>
+
+    <menuitem
+            id="property_list_view_menu_item"
+            name="Properties Owl"
+            parent="properties_menu"
+            action="list_view_action"
+    />
+    <!--End list view client-->
+
+
     <!-- code search-->
     <!--     <record id="property_view_search" model="ir.ui.view">-->
     <!--         <field name="name">property search</field>-->

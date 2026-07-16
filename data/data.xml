@@ -1,0 +1,19 @@
+<odoo>
+    <!--لاضافه سجل عند عمل ابقريت لي التطبيق-->
+    <data noupdate="1"><!--دي يعني السجل دا بتكريت مرة واحدة بس لو بعد اتنفذ المره الاولى جيت عدلته في الملف دا ما بسمع معاي لانو بتنفذ مره واحدة وبس-->
+        <record id="property_01" model="property">
+            <field name="name">Property01</field>
+            <field name="description">Discription of Property01</field>
+            <field name="postcode">P0001</field>
+            <field name="bedrooms">5</field>
+            <field name="date_availability">2024-3-11</field>
+        </record>
+        <record id="property_02" model="property">
+            <field name="name">Property02</field>
+            <field name="description">Discription of Property02</field>
+            <field name="postcode">P0002</field>
+            <field name="bedrooms">5</field>
+            <field name="date_availability">2024-9-9</field>
+        </record>
+    </data>
+</odoo>
